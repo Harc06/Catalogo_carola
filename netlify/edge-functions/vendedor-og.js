@@ -55,8 +55,10 @@ export default async (request, context) => {
     const modelos = new Set(items.map((i) => String(i.modelo).trim().toLowerCase())).size;
     const desc = 'Calzado por par' + (modelos ? ' · ' + modelos + (modelos === 1 ? ' modelo disponible' : ' modelos disponibles') : '') + '. Elige modelo, color y talla y haz tu pedido por WhatsApp.';
     const pageUrl = url.origin + '/menudeo/v/' + slug;
+    // Con logo: la tarjeta muestra el logo del vendedor; si no, una foto de sus modelos
+    const logoImg = v.logo_v && v.logo_og ? url.origin + '/menudeo/logo/' + slug + '?og=1&v=' + v.logo_v : '';
     let photo = '';
-    try { photo = await coverPhoto(items); } catch (_) { /* sin foto: se quita la imagen de CAROLA */ }
+    if (!logoImg) { try { photo = await coverPhoto(items); } catch (_) { /* sin foto: se quita la imagen de CAROLA */ } }
 
     let html = await response.clone().text();
     html = html.replace(/<title>[^<]*<\/title>/, '<title>' + esc(marca) + '</title>');
@@ -69,7 +71,14 @@ export default async (request, context) => {
     html = setMeta(html, 'property', 'og:url', pageUrl);
     html = setMeta(html, 'name', 'twitter:title', marca);
     html = setMeta(html, 'name', 'robots', 'noindex');
-    if (photo) {
+    if (logoImg) {
+      html = setMeta(html, 'property', 'og:image', logoImg);
+      html = setMeta(html, 'name', 'twitter:image', logoImg);
+      html = setMeta(html, 'property', 'og:image:width', '600');
+      html = setMeta(html, 'property', 'og:image:height', '600');
+      html = setMeta(html, 'property', 'og:image:type', 'image/jpeg');
+      html = setMeta(html, 'name', 'twitter:card', 'summary');
+    } else if (photo) {
       const img = url.origin + '/.netlify/images?url=' + encodeURIComponent(photo) + '&w=1200&q=80&fm=jpg';
       html = setMeta(html, 'property', 'og:image', img);
       html = setMeta(html, 'name', 'twitter:image', img);

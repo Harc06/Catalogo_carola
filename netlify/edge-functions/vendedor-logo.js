@@ -1,4 +1,4 @@
-// Logo de cada vendedor: /menudeo/logo/<usuario>?v=<versión>
+// Logo de cada vendedor: /menudeo/logo/<usuario>?v=<versión>  (con &og=1: JPG cuadrado para la vista previa de WhatsApp)
 // Se guarda en la base de Menudeo (sólo PNG/JPG/WebP, verificado por contenido) y se sirve aquí con caché.
 const RETAIL = 'https://hnivrzcjxjofgzgopmbv.supabase.co/rest/v1/';
 const RETAIL_KEY = 'sb_publishable_5_IdToHZp3qyPv4aJehepA_VsDI6Vgl';
@@ -12,7 +12,7 @@ export default async (request) => {
     const r = await fetch(RETAIL + 'rpc/menudeo_vendedor_logo', {
       method: 'POST',
       headers: { apikey: RETAIL_KEY, Authorization: 'Bearer ' + RETAIL_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_slug: slug }),
+      body: JSON.stringify({ p_slug: slug, p_og: url.searchParams.get('og') === '1' }),
       signal: AbortSignal.timeout(3000),
     });
     const data = r.ok ? await r.json() : null;
