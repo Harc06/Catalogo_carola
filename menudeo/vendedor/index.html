@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Panel de vendedor · CAROLA</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon-carola.svg"><meta name="theme-color" content="#bb6a82"><script src="/assets/images.js"></script>
+<style>
+:root{--ink:#21191d;--muted:#7a6d72;--line:#eadfe3;--soft:#faf5f7;--pink:#bb6a82;--green:#2f7a4e;--danger:#a4403a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--soft)}button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#ffffffeb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.18em;color:var(--ink);text-decoration:none}.brand img{width:36px;height:36px}
+.brand small{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.login{max-width:380px;margin:40px auto 0;display:grid;gap:14px}.login h1{margin:0;font-size:24px}.login p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+input[type=text],input[type=password],input[type=search],input[inputmode]{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;color:var(--ink);background:#fff}
+input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.primary{border:0;border-radius:999px;padding:12px 18px;background:var(--ink);color:#fff;font-weight:800}.primary:disabled{opacity:.5}
+.error{color:var(--danger);font-size:14px;margin:0}.ok{color:var(--green)}
+.intro h1{margin:0 0 4px;font-size:24px}.intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.share{margin-top:14px;display:grid;gap:10px}.share a{font-weight:700;color:var(--pink);overflow-wrap:anywhere;font-size:14px}.share .row{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.bulk{display:grid;gap:10px;margin-bottom:16px}.bulk h2{margin:0;font-size:16px}.bulk p{margin:0;font-size:13px;color:var(--muted)}.bulk .row{display:flex;gap:8px;align-items:center}.bulk .row input{max-width:140px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--muted)}.chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{display:grid;gap:10px}
+.model{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+.model.priced{border-color:#cfe3d6}
+.thumb{width:84px;height:84px;border-radius:12px;background:var(--soft);object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.model h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.model .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fbe9ee;color:var(--pink)}.badge.on{background:#e3f1e8;color:var(--green)}
+.nums{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:13px}.nums b{font-size:14px}
+.edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.edit .money{position:relative;flex:0 1 130px}.edit .money span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}.edit .money input{padding-left:24px}
+.edit button{border:0;border-radius:999px;padding:10px 14px;font-weight:800;background:var(--ink);color:#fff;font-size:14px}.edit button:disabled{opacity:.45}.edit button.link{background:none;color:var(--muted);padding:10px 6px;text-decoration:underline}
+.gain{font-size:13px;font-weight:800;margin-top:6px}.gain.bad{color:var(--danger)}.gain.good{color:var(--green)}
+.warn{font-size:12px;color:var(--danger);margin-top:6px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}.toast.show{opacity:1}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:17px}.model{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:64px}}
+</style></head><body>
+<header><a class="brand" href="/menudeo/vendedor/"><img src="/menudeo/carola-emblema.png" alt="" width="36" height="36"><span>CAROLA<small>PANEL DE VENDEDOR</small></span></a><button class="ghost" id="logout" hidden>Salir</button></header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const RETAIL='https://hnivrzcjxjofgzgopmbv.supabase.co/rest/v1/', RETAIL_KEY='sb_publishable_5_IdToHZp3qyPv4aJehepA_VsDI6Vgl';
+const WHOLE='https://gfkjdpuhbxfwajbkzfap.supabase.co/rest/v1/', WHOLE_KEY='sb_publishable_Dbg1YhOyxOxgxcvwr9fWtg_mI4iwUw7';
+const TOKEN_KEY='carola_vendedor_token';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+const imgUrl=(u,w)=>typeof carolaImageUrl==='function'?carolaImageUrl(u,w):u;
+let token='';try{token=localStorage.getItem(TOKEN_KEY)||''}catch(e){}
+let vendedor=null,modelos=[],photos=new Map(),filtro='todos',query='';
+
+async function rpc(name,body){const r=await fetch(RETAIL+'rpc/'+name,{method:'POST',headers:{apikey:RETAIL_KEY,Authorization:'Bearer '+RETAIL_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json().catch(()=>null);if(!r.ok)throw Error(data&&data.message||'Error '+r.status);return data}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+function saveToken(t){token=t;try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+
+function showLogin(msg){$('logout').hidden=true;$('app').innerHTML='<form class="card login" id="loginForm"><h1>Entra a tu panel</h1><p>Aquí pones el precio de venta de cada modelo para tu catálogo. Usa el usuario y PIN que te dio CAROLA.</p><label>Usuario<input type="text" id="slug" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>PIN<input type="password" id="pin" inputmode="numeric" maxlength="4" autocomplete="current-password" required></label>'+(msg?'<p class="error" role="alert">'+esc(msg)+'</p>':'')+'<button class="primary" id="loginBtn">Entrar</button></form>';
+ $('loginForm').onsubmit=async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;try{const t=await rpc('menudeo_vendedor_login',{p_slug:$('slug').value,p_pin:$('pin').value});if(!t){showLogin('Usuario o PIN incorrecto. Tras 5 intentos fallidos se bloquea 15 minutos.');return}saveToken(t);await loadPanel()}catch(err){showLogin(err.message)}}}
+
+async function loadPhotos(){try{const get=async p=>{const r=await fetch(WHOLE+p,{headers:{apikey:WHOLE_KEY,Authorization:'Bearer '+WHOLE_KEY}});if(!r.ok)throw 0;return r.json()};const [m,v,i]=await Promise.all([get('modelos?select=id,modelo&limit=5000'),get('variantes?select=id,modelo_id&limit=10000'),get('imagenes?select=variante_id,url,orden&order=orden.asc&limit=20000')]);const names=new Map(m.map(x=>[x.id,norm(x.modelo)]));const byV=new Map(v.map(x=>[x.id,names.get(x.modelo_id)]));for(const p of i){const k=byV.get(p.variante_id);if(k&&!photos.has(k))photos.set(k,p.url)}}catch(e){}}
+
+async function loadPanel(){if(!token)return showLogin();$('app').innerHTML='<p class="empty">Cargando…</p>';try{const [data]=await Promise.all([rpc('menudeo_vendedor_precios',{p_token:token,p_action:'list',p_data:{}}),photos.size?null:loadPhotos()]);vendedor=data.vendedor;modelos=data.modelos.map(m=>({...m,precio_publico:Number(m.precio_publico),costo:Number(m.costo),precio:m.precio==null?null:Number(m.precio)}));$('logout').hidden=false;renderPanel()}catch(err){if(/Sesión/.test(err.message)){saveToken('');showLogin('Tu sesión terminó. Entra de nuevo.')}else $('app').innerHTML='<p class="empty">No se pudo cargar. '+esc(err.message)+'</p>'}}
+
+const catalogUrl=()=>location.origin+'/menudeo/v/'+vendedor.slug;
+const efectivo=m=>m.precio==null?null:Math.max(m.precio,m.precio_publico);
+function renderPanel(){const con=modelos.filter(m=>m.precio!=null);const gan=con.reduce((n,m)=>n+efectivo(m)-m.costo,0);
+ $('app').innerHTML='<section class="intro"><h1>Hola, '+esc(vendedor.nombre)+'</h1><p>Tu costo es el precio que pagas a CAROLA. Pon tu precio de venta (mínimo el precio público de CAROLA). Sólo los modelos con precio aparecen en tu catálogo.</p></section>'+
+ '<div class="card share"><strong>Tu catálogo para clientes</strong><a href="'+esc(catalogUrl())+'" target="_blank" rel="noopener">'+esc(catalogUrl().replace(/^https?:\/\//,''))+'</a><div class="row"><button class="ghost" id="copy">Copiar enlace</button><button class="ghost" id="shareWa">Compartir por WhatsApp</button></div></div>'+
+ '<div class="stats"><div class="stat"><b>'+con.length+'</b><span>En tu catálogo</span></div><div class="stat"><b>'+(modelos.length-con.length)+'</b><span>Sin precio (ocultos)</span></div><div class="stat"><b>'+money(con.length?gan/con.length:0)+'</b><span>Ganancia promedio por par</span></div></div>'+
+ '<div class="card bulk"><h2>Poner precio rápido</h2><p>Escribe cuánto quieres ganar por par y se aplica a los modelos que aún no tienen precio (si el resultado queda abajo del mínimo, se usa el mínimo).</p><div class="row"><div class="edit"><div class="money"><span>$</span><input inputmode="decimal" id="bulkGain" placeholder="100"></div><button id="bulkApply"'+(modelos.length===con.length?' disabled':'')+'>'+(modelos.length===con.length?'Todos tienen precio':'Aplicar a '+(modelos.length-con.length)+' sin precio')+'</button></div></div></div>'+
+ '<div class="tools"><input type="search" id="q" placeholder="Buscar modelo o categoría…" value="'+esc(query)+'"><div class="chips">'+[['todos','Todos'],['con','Con precio'],['sin','Sin precio']].map(([k,l])=>'<button data-f="'+k+'" class="'+(filtro===k?'active':'')+'">'+l+'</button>').join('')+'</div></div><div class="list" id="list"></div>';
+ renderList();
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(catalogUrl());toast('Enlace copiado')}catch(e){prompt('Copia tu enlace:',catalogUrl())}};
+ $('shareWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Mira mi catálogo de calzado CAROLA 👠 Elige modelo, color y talla y mándame tu pedido: '+catalogUrl()),'_blank','noopener');
+ $('q').oninput=e=>{query=e.target.value;renderList()};
+ document.querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('active',x===b));renderList()};
+ $('bulkApply').onclick=bulkApply;
+}
+function renderList(){const q=norm(query);const vis=modelos.filter(m=>(filtro==='todos'||(filtro==='con')===(m.precio!=null))&&norm(m.modelo+' '+m.categoria).includes(q));
+ $('list').innerHTML=vis.map(m=>{const ph=photos.get(norm(m.modelo));const k=esc(m.modelo_key);const ef=efectivo(m);return '<article class="model'+(m.precio!=null?' priced':'')+'" data-key="'+k+'">'+(ph?'<img class="thumb" src="'+esc(imgUrl(ph,200))+'" data-original="'+esc(ph)+'" alt="" loading="lazy">':'<div class="thumb">CAROLA</div>')+'<div><h3>Modelo '+esc(m.modelo)+(m.en_oferta?'<span class="badge">Oferta</span>':'')+(m.precio!=null?'<span class="badge on">En tu catálogo</span>':'')+'</h3><div class="meta">'+esc(m.categoria||'Calzado')+' · '+m.colores+' color(es) · '+m.pares+' pares</div>'+
+ '<div class="nums"><span>Tu costo <b>'+money(m.costo)+'</b></span><span>Mínimo <b>'+money(m.precio_publico)+'</b></span></div>'+
+ '<div class="edit"><div class="money"><span>$</span><input inputmode="decimal" aria-label="Tu precio para el modelo '+esc(m.modelo)+'" placeholder="Tu precio" value="'+(m.precio!=null?m.precio:'')+'"></div><button data-save>Guardar</button>'+(m.precio!=null?'<button class="link" data-hide>Quitar del catálogo</button>':'')+'</div>'+
+ '<div class="gain"></div>'+(m.precio!=null&&m.precio<m.precio_publico?'<div class="warn">CAROLA subió su precio: tu catálogo muestra '+money(ef)+' hasta que lo actualices.</div>':'')+'</div></article>'}).join('')||'<p class="empty">Sin modelos.</p>';
+ document.querySelectorAll('.model').forEach(updateGain)}
+function updateGain(card){const m=modelos.find(x=>x.modelo_key===card.dataset.key);const v=card.querySelector('input').value.trim();const g=card.querySelector('.gain');if(!v){g.textContent=m.precio==null?'Sin precio: no aparece en tu catálogo.':'';g.className='gain';return}const p=Number(v);if(!Number.isFinite(p)){g.textContent='Precio inválido';g.className='gain bad';return}if(p<m.precio_publico){g.textContent='Mínimo '+money(m.precio_publico);g.className='gain bad';return}g.textContent='Ganas '+money(p-m.costo)+' por par';g.className='gain good'}
+async function setPrecio(m,precio){const r=await rpc('menudeo_vendedor_precios',{p_token:token,p_action:'set',p_data:{modelo_key:m.modelo_key,precio:precio==null?'':precio}});m.precio=r.precio==null?null:Number(r.precio)}
+async function handleErr(err){if(/Sesión/.test(err.message)){saveToken('');showLogin('Tu sesión terminó. Entra de nuevo.')}else toast(err.message)}
+document.addEventListener('input',e=>{const card=e.target.closest&&e.target.closest('.model');if(card)updateGain(card)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.model')){e.preventDefault();e.target.closest('.model').querySelector('[data-save]').click()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-save],[data-hide]');if(!b)return;const card=b.closest('.model');const m=modelos.find(x=>x.modelo_key===card.dataset.key);const v=card.querySelector('input').value.trim();
+ let precio=null;if(b.dataset.save!==undefined&&v){precio=Math.round(Number(v)*100)/100;if(!Number.isFinite(precio)||precio<m.precio_publico)return toast('El precio mínimo del modelo '+m.modelo+' es '+money(m.precio_publico))}
+ if(b.dataset.save!==undefined&&!v&&m.precio==null)return toast('Escribe tu precio');
+ b.disabled=true;try{await setPrecio(m,precio);toast(precio==null?'Modelo '+m.modelo+' oculto de tu catálogo':'Modelo '+m.modelo+': '+money(precio));renderPanel()}catch(err){handleErr(err)}finally{b.disabled=false}});
+async function bulkApply(){const g=Number($('bulkGain').value);if(!$('bulkGain').value||!Number.isFinite(g)||g<0)return toast('Escribe cuánto quieres ganar por par');const pend=modelos.filter(m=>m.precio==null);if(!pend.length)return toast('Todos los modelos ya tienen precio');if(!confirm('Se pondrá precio a '+pend.length+' modelos (tu costo + '+money(g)+'). ¿Continuar?'))return;$('bulkApply').disabled=true;try{for(const m of pend)await setPrecio(m,Math.max(m.precio_publico,Math.round((m.costo+g)*100)/100));toast('Listo: '+pend.length+' modelos con precio')}catch(err){handleErr(err)}renderPanel()}
+$('logout').onclick=async()=>{try{await rpc('menudeo_vendedor_logout',{p_token:token})}catch(e){}saveToken('');showLogin()};
+loadPanel();
+</script></body></html>

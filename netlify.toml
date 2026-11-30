@@ -32,6 +32,12 @@
   status = 301
   force = true
 
+# Catálogo de cada vendedor: /menudeo/v/<usuario>
+[[redirects]]
+  from = "/menudeo/v/*"
+  to = "/menudeo/index.html"
+  status = 200
+
 [images]
   remote_images = ['https://gfkjdpuhbxfwajbkzfap\.supabase\.co/storage/v1/object/public/Productos/.*']
 
