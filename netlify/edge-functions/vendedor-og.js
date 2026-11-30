@@ -49,6 +49,8 @@ export default async (request, context) => {
     if (!slug || !(response.headers.get('content-type') || '').includes('text/html')) return response;
     const data = await vendorData(slug);
     if (!data || !data.vendedor) return response;
+    // Enlace anterior (el vendedor cambió el nombre de su empresa): lleva al enlace actual
+    if (data.enlace && data.enlace !== slug) return Response.redirect(url.origin + '/menudeo/v/' + data.enlace + url.search, 302);
     const v = data.vendedor;
     const items = Array.isArray(data.items) ? data.items : [];
     const marca = v.empresa || 'Catálogo de ' + v.nombre;
