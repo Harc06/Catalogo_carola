@@ -44,7 +44,7 @@ jobs:
       - name: Respaldar Storage Productos
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, urllib.request, urllib.parse
+          import json, os, pathlib, subprocess, urllib.request, urllib.parse
           base=os.environ["SUPABASE_URL"].rstrip("/")
           key=os.environ["SUPABASE_SECRET_KEY"]
           bucket="Productos"
@@ -62,6 +62,8 @@ jobs:
 
           files=[]
           def walk(prefix=""):
+              # Respaldo de emergencia: la API de listado compara carpetas sin distinguir
+              # mayúsculas (117/Negro y 117/negro) y puede armar rutas que no existen.
               offset=0
               while True:
                   items=list_folder(prefix,offset)
@@ -75,7 +77,19 @@ jobs:
                           files.append(full)
                   if len(items)<1000: break
                   offset+=1000
-          walk()
+          # La lista exacta de archivos sale de la base de datos (storage.objects), con
+          # sus mayúsculas tal cual; así no se confunden carpetas como Negro y negro.
+          try:
+              out=subprocess.run(["psql",os.environ["SUPABASE_DB_URL"],"-X","-At","-c",
+                  f"select name from storage.objects where bucket_id='{bucket}' order by name"],
+                  capture_output=True,text=True,check=True,timeout=120).stdout
+              files=[l for l in out.splitlines() if l.strip()]
+              print(f"Lista de Storage desde la base de datos: {len(files)} archivos")
+          except Exception as e:
+              print(f"::warning::No se pudo leer la lista desde la base ({type(e).__name__}); se usa la API de Storage")
+              files=[]
+          if not files:
+              walk()
 
           failed=[]
           for name in files:
